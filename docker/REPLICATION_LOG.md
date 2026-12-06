@@ -4,23 +4,23 @@ year: 2016
 repo: BerkeleyAutomation__dex-net
 url: https://github.com/BerkeleyAutomation/dex-net
 commit: cccf933
-paper: Dex-Net 1.0: A cloud-based network of 3D objects for robust grasp planning using a Multi-Armed Bandit model with correlated rewards
+paper: "Dex-Net 1.0: A cloud-based network of 3D objects for robust grasp planning using a Multi-Armed Bandit model with correlated rewards"
 languages: Python 2.7
 ros: none
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/demo/run_demo.sh, docker/demo/run_tests.sh, docker/demo/mab_grasp_demo.py
 base_image: ubuntu:16.04
-gpu_required: no
+gpu_required: "no"
 data: bundled (data/test/models/bar_clamp.obj + .sdf, YuMi gripper, test/config.yaml)
 demo: upstream unit tests (learning, grasping, database incl. meshlab/SDFGen/OSMesa rendering) + antipodal grasp sampling on bar_clamp, robust P_F / robust Ferrari-Canny, and MAB grasp selection (uniform vs Thompson vs correlated Thompson sampling, CCBP)
 run_command: docker build --progress=plain -t osrr/berkeleyautomation__dex-net:demo . && docker run --rm --name osrr_dexnet osrr/berkeleyautomation__dex-net:demo
 result: partial
-result_detail: unit tests 16/16 OK (learning 3, grasping 11, database 2); bar_clamp 75 antipodal grasps, P_F from 300 perturbation trials each (max 0.38); MAB 1000 pulls x 25 trials: final normalized regret CTS 0.130 vs TS 0.200 vs uniform 0.404; RESULT: PASS (downgraded to partial by reviewer: correlated-bandit kernel/neighbour classes missing upstream and replaced by own code; CTS regret PASS threshold relaxed 0.10 -> 0.25 after a FAIL)
+result_detail: "unit tests 16/16 OK (learning 3, grasping 11, database 2); bar_clamp 75 antipodal grasps, P_F from 300 perturbation trials each (max 0.38); MAB 1000 pulls x 25 trials: final normalized regret CTS 0.130 vs TS 0.200 vs uniform 0.404; RESULT: PASS (downgraded to partial by reviewer: correlated-bandit kernel/neighbour classes missing upstream and replaced by own code; CTS regret PASS threshold relaxed 0.10 -> 0.25 after a FAIL)"
 fixes: Python 2 era stack -> ubuntu:16.04 + apt python-*; meshrender needs boost/python/numeric.hpp (gone in Boost 1.65) -> 16.04 Boost 1.58; GLUT Xi/Xmu libs for meshrender cmake; libboost_numpy in /usr/local/lib64 -> ld.so.conf; apt cvxopt 1.1.8 lacks cvxopt.solvers on import -> pip cvxopt 1.2.5; distutils dill conflict -> pip dill 0.3.1.1; autolab pkgs pinned to last commits before dex-net HEAD and installed --no-deps (no TF/keras); meshpy Sdf3D vs autolab_core SimilarityTransform convention change (SDF ~50 m off) -> sed patch in meshpy sdf.py; CCBP kernel and nearest-neighbour classes missing from repo -> SE kernel + cKDTree adapter in demo
 image_size: 1.2 GB
 build_minutes: 5
 work_minutes: 75
-date: 2026-12-05
+date: "2026-12-05"
 ---
 
 ## Summary
