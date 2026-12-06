@@ -72,7 +72,8 @@ In both full runs, Thompson sampling beat uniform allocation (brute force) by a 
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/ICRA/2016/repos/BerkeleyAutomation__dex-net
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/BerkeleyAutomation__dex-net.git
+cd BerkeleyAutomation__dex-net
 docker build --progress=plain -t osrr/berkeleyautomation__dex-net:demo .
 docker run --rm --name osrr_dexnet osrr/berkeleyautomation__dex-net:demo          # tests + MAB demo (~5 min)
 docker run --rm osrr/berkeleyautomation__dex-net:demo /opt/demo/run_tests.sh      # unit tests only
